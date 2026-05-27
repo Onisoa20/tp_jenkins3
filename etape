@@ -1,0 +1,90 @@
+choco --version; scoop --version
+
+kubectl create namespace jenkins
+
+Invoke-WebRequest -Uri "https://get.helm.sh/helm-v3.12.3-windows-amd64.zip" -OutFile "helm.zip"; Expand-Archive -Path "helm.zip" -DestinationPath "helm_extracted"; Move-Item -Path "helm_extracted\windows-amd64\helm.exe" -Destination "helm.exe"; Remove-Item -Path "helm.zip"; Remove-Item -Path "helm_extracted" -Recurse
+
+.\helm.exe version
+
+.\helm.exe repo add jenkins https://charts.jenkins.io; .\helm.exe repo update; .\helm.exe install jenkins jenkins/jenkins -n jenkins -f jenkins_k8s/values.yaml
+
+kubectl get pods -n jenkins
+
+kubectl get svc -n jenkins
+
+kubectl get pods -n jenkins
+
+kubectl get sa -n jenkins
+
+kubectl get rolebinding,clusterrolebinding -n jenkins | grep jenkins
+
+kubectl get rolebinding -n jenkins
+
+kubectl get role jenkins-schedule-agents -n jenkins -o yaml
+
+kubectl get pods -n jenkins
+
+kubectl get pod jenkins-0 -n jenkins -o jsonpath='{.spec.initContainers[*].name}'
+
+kubectl logs jenkins-0 -n jenkins -c init
+
+kubectl get pods -n jenkins
+
+
+kubectl get nodes -o wide
+
+
+Test-NetConnection -ComputerName localhost -Port 32000
+
+kubectl create rolebinding jenkins-admin-binding --clusterrole=cluster-admin --serviceaccount=jenkins:jenkins --namespace=jenkins
+
+
+kubectl get svc -n jenkins
+
+kubectl port-forward svc/pythontest -n jenkins 5000:5000
+
+
+kubectl port-forward svc/jenkins -n jenkins 9090:8080
+
+
+
+
+kubectl get pods -n jenkins
+
+
+kubectl get svc jenkins -n jenkins -o yaml
+
+
+kubectl get pod jenkins-0 -n jenkins -o jsonpath="{.spec.initContainers[*].name}"
+
+
+kubectl logs jenkins-0 -n jenkins -c init
+
+
+
+kubectl get pod jenkins-0 -n jenkins -o yaml
+
+
+kubectl logs jenkins-0 -n jenkins -c init --tail=20
+
+kubectl logs jenkins-0 -n jenkins -c init > init_logs.txt
+
+
+kubectl get nodes
+
+
+Select-String -Path init_logs.txt -Pattern "error", "fail", "permission" -Context 2,2
+
+
+kubectl delete pod jenkins-0 -n jenkins
+
+kubectl get pods -n jenkins -w
+
+
+
+kubectl get svc -n jenkins
+
+kubectl port-forward svc/pythontest -n jenkins 5000:5000
+
+
+kubectl port-forward svc/jenkins -n jenkins 9090:8080

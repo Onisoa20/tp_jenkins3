@@ -1,0 +1,11 @@
+Merci ! C'était un plaisir de t'accompagner sur ce TP. 😊
+
+📝 Résumé de ce que nous avons accompli :
+Mise en place de Jenkins sur Kubernetes : Utilisation de Helm pour installer Jenkins avec un agent dynamique.
+Configuration du Pipeline : Création d'un job lié à ton GitHub avec authentification par Token (PAT).
+Résolution du build Docker : Passage à une architecture Docker-in-Docker (DinD) pour permettre la construction d'images à l'intérieur du pod Jenkins.
+Déploiement Automatisé : Attribution des droits RBAC au compte Jenkins et déploiement réussi de ton application Flask sur le cluster.
+Exposition de l'App : Accès à ton application via port-forward.
+Ton application est maintenant accessible sur http://localhost:5000.
+
+N'hésite pas si tu as d'autres questions ou si tu veux aller plus loin (ex: ajouter du monitoring, configurer un Ingress, etc.). Bon courage pour la suite de tes projets ! 🚀✨
